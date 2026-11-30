@@ -1,0 +1,23 @@
+{
+    "C001": {
+        "monthly_income": 80000,
+        "monthly_expenses": 45000,
+        "existing_emi": 20000,
+        "emergency_savings": 50000,
+        "credit_score": 780
+    },
+    "C002": {
+        "monthly_income": 150000,
+        "monthly_expenses": 40000,
+        "existing_emi": 10000,
+        "emergency_savings": 500000,
+        "credit_score": 810
+    },
+    "C003": {
+        "monthly_income": 40000,
+        "monthly_expenses": 30000,
+        "existing_emi": 8000,
+        "emergency_savings": 10000,
+        "credit_score": 620
+    }
+}

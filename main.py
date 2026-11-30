@@ -1,13 +1,25 @@
-import ollama
+import json
+from pathlib import Path
+from src.financial_agent import FinancialAgent
 
-response = ollama.chat(
-    model="llama3.2:3b",
-    messages=[
-        {
-            "role": "user",
-            "content": "What is financial risk? Answer is on sentence."
-        }
-    ]
+customers = json.loads(
+    Path("data/customers.json").read_text()
+)
+agent = FinancialAgent()
+
+customer_id = input(
+    "Customer ID (C001/C002/C003)"
+).strip()
+
+if customer_id not in customers:
+    raise SystemExit("Customer not found")
+
+request = input("Financial request: ")
+
+recommendation = agent.recommend(
+    customers[customer_id],
+    request
 )
 
-print(response.message.content)
+print("\nFinancial recommendations: \n")
+print(recommendation)

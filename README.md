@@ -59,6 +59,9 @@ financial risk indicators, simulated outcomes and documented policies.
 - Grounding and citations
 - Retrieval evaluation
 
+Advanced chunking and retrieval techniques are proposed extensions
+to the initial RAG implementation.
+
 ### Agentic AI
 
 - ReAct execution loop
@@ -166,16 +169,22 @@ flowchart TD
     U[Customer Request] --> I[Input Guardrails]
 
     subgraph H[Custom Agent Harness]
+
         subgraph L[LangGraph Orchestration]
+
             S[Supervisor Agent]
+            F[Financial Recommendation Agent]
+            R[Financial Risk Agent]
+            P[Policy Compliance Agent]
+            G[Guardian Agent]
 
-            S --> F[Financial Recommendation Agent]
-            S --> R[Financial Risk Agent]
-            S --> P[Policy Compliance Agent]
+            S --> F
+            F --> R
+            F --> P
 
-            F --> G[Guardian Agent]
             R --> G
             P --> G
+
         end
 
         C[Context and Memory Management]
@@ -193,6 +202,7 @@ flowchart TD
         L <--> CP
         L <--> O
         L <--> RG
+
     end
 
     I --> S
@@ -207,6 +217,12 @@ flowchart TD
     FG --> B[Block Recommendation]
 ```
 
+This is the planned target architecture, not the current
+implemented architecture.
+
+The recommendation is generated before dependent risk and
+policy evaluations. Independent evaluations may run in parallel.
+
 ## Specialized Agents
 
 | Agent                          | Responsibility                                  |
@@ -219,7 +235,7 @@ flowchart TD
 
 ## Technology Stack
 
-The following technologies will be introduced incrementally.
+Technologies will be introduced incrementally.
 
 | Category              | Technology                          |
 |-----------------------|-------------------------------------|
@@ -399,7 +415,7 @@ uv run python main.py
 
 ## Project Structure
 
-Expected structure after completing V1.1:
+Expected structure after implementing V1.1:
 
 ```text
 financial-ai-outcome-guardian/
@@ -419,29 +435,194 @@ financial-ai-outcome-guardian/
 
 ## Current Implementation
 
-### V1.0 — Project Setup (Completed)
+### V1.0 — Project Setup
+
+Status: Completed
 
 - Python project initialization using uv.
 - Local Ollama integration.
 - Basic LLM connectivity verification.
 - Project structure and testing foundation.
 
-### V1.1 — Financial Recommendation Agent (In Progress)
+### V1.1 — Financial Recommendation Agent
 
-- Synthetic customer financial profiles.
-- System and user prompt engineering.
-- Customer-specific context injection.
-- LLM-generated financial recommendations.
-- Financial risk explanations.
-- Unit tests using mocked LLM interactions.
+Status: In Progress — Local verification pending.
+
+#### Objective
+
+Generate personalized financial recommendations using
+customer financial profiles and a locally hosted LLM.
+
+#### Capabilities
+
+- Load synthetic customer financial profiles.
+- Accept customer-specific financial requests.
+- Construct system and user prompts.
+- Inject customer financial context into the LLM.
+- Generate financial recommendations.
+- Explain potential financial impacts and risks.
+- Configure model temperature.
+- Validate customer identifiers.
+- Test LLM integration using mocked responses.
+
+#### Technologies
+
+| Technology    | Purpose                   |
+|---------------|---------------------------|
+| Python        | Application logic         |
+| Ollama        | Local LLM inference       |
+| Llama 3.2 3B  | Recommendation generation |
+| JSON          | Customer profile storage  |
+| pathlib       | Customer data loading     |
+| Pytest        | Unit testing              |
+| unittest.mock | Mock LLM responses        |
+
+#### Execution Flow
+
+```mermaid
+flowchart TD
+    A[1. Customer Request]
+    B[2. Customer Profile JSON]
+    C[3. Financial Recommendation Agent]
+    D[4. System Prompt and Customer Context]
+    E[5. Ollama - Llama 3.2]
+    F[6. Financial Recommendation]
+
+    A --> C
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+#### Prompt Engineering
+
+The financial recommendation agent uses two message roles:
+
+| Role   | Purpose                                          |
+|--------|--------------------------------------------------|
+| System | Defines agent behavior and response expectations |
+| User   | Provides customer financial profile and request  |
+
+The system prompt instructs the model to generate:
+
+- Financial recommendation
+- Estimated financial impact
+- Reasoning
+- Potential risks
+
+The model is instructed not to invent missing financial
+information and to explicitly state assumptions.
+
+These instructions guide model behavior but do not
+guarantee factual accuracy.
+
+#### Model Configuration
+
+| Parameter       | Value             |
+|-----------------|-------------------|
+| Model           | llama3.2:3b       |
+| Temperature     | 0.2               |
+| Runtime         | Ollama            |
+| Execution       | Local             |
+| Response Format | Unstructured text |
+
+A low temperature is used to reduce response variability.
+
+Structured output and function calling will be introduced
+in V1.2.
+
+## Synthetic Customer Profiles
+
+All monetary values are in INR.
+
+| Parameter         |  C001 |   C002 |  C003 |
+|-------------------|------:|-------:|------:|
+| Monthly Income    | 80000 | 150000 | 40000 |
+| Monthly Expenses  | 45000 |  40000 | 30000 |
+| Existing EMI      | 20000 |  10000 |  8000 |
+| Emergency Savings | 50000 | 500000 | 10000 |
+| Credit Score      |   780 |    810 |   620 |
+
+These profiles represent different financial circumstances
+for evaluating recommendation behavior.
+
+## Sample Usage
+
+Start the application:
+
+```bash
+uv run python main.py
+```
+
+Enter the customer identifier:
+
+```text
+Customer ID (C001/C002/C003): C001
+```
+
+Enter the financial request:
+
+```text
+Financial request: Can I take a personal loan of
+500000 with a monthly EMI of 12000?
+```
+
+The model generates a financial recommendation containing:
+
+- Recommendation
+- Estimated financial impact
+- Reasoning
+- Potential risks
+
+Actual model responses may vary.
+
+## Financial Test Scenarios
+
+Use a proposed additional monthly EMI of INR 12,000
+for all three customers.
+
+| Customer | Remaining Monthly Income | Expected Risk |
+|----------|-------------------------:|---------------|
+| C001     |                 INR 3000 | High          |
+| C002     |                INR 88000 | Lower         |
+| C003     |               INR -10000 | Very High     |
+
+Remaining monthly income is calculated manually as:
+
+Monthly Income - Monthly Expenses - Existing EMI - Proposed EMI
+
+These values are reference expectations for manual evaluation.
+
+The current implementation does not calculate or enforce
+these financial outcomes programmatically.
 
 ## Running Tests
-
-Once V1.1 is implemented:
 
 ```bash
 uv run pytest -v
 ```
+
+### V1.1 Unit Tests
+
+| Test                         | Purpose                                                   |
+|------------------------------|-----------------------------------------------------------|
+| test_generate_recommendation | Verify recommendation generation and LLM invocation       |
+| test_customer_context        | Verify model configuration and customer context injection |
+
+The tests mock Ollama interactions.
+
+A running Ollama instance is not required for unit testing.
+
+### Manual Integration Testing
+
+1. Start Ollama.
+2. Run the application.
+3. Select customer C001.
+4. Submit a personal loan request.
+5. Review the generated recommendation.
+6. Repeat for customers C002 and C003.
+7. Verify invalid customer identifier handling.
 
 ## Design Principles
 
@@ -470,11 +651,30 @@ uv run pytest -v
 
 ## Current Limitations
 
+- Financial recommendations are generated by a single LLM.
+- Model responses are unstructured.
+- Financial calculations are not independently validated.
+- The model may generate inaccurate financial information.
+- Prompt instructions do not guarantee compliance.
+- Function calling is not yet implemented.
+- Financial risk simulation is not yet implemented.
 - Multi-agent orchestration is not yet implemented.
-- Financial recommendations are not independently verified.
 - RAG, MCP, A2A and Agent Skills are planned capabilities.
-- Financial guardrails and risk simulation are not yet implemented.
-- LLM-generated recommendations may contain inaccuracies.
+- Financial guardrails are not yet implemented.
+
+## Next Version
+
+### V1.2 — Structured Output and Function Calling
+
+Planned capabilities:
+
+- Pydantic response models
+- Structured JSON responses
+- LLM function calling
+- Tool definitions
+- Tool argument validation
+- Tool execution
+- Tool response integration
 
 ## Disclaimer
 
