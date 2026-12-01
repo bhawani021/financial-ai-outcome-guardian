@@ -28,6 +28,8 @@ TOOLS = {
     "calculate_affordability": calculate_affordability
 }
 
+# Step 1 — Enable an LLM to interact with external tools
+# Define the available tool and its input schema.
 TOOL_DEFINITIONS = [
     {
         "type": "function",
@@ -60,6 +62,7 @@ class FinancialAgent:
             }
         ]
 
+        # Expose the tool definition to the LLM.
         response = ollama.chat(
             model=self.model,
             messages= messages,
@@ -69,14 +72,17 @@ class FinancialAgent:
 
         messages.append(response.message)
 
+        # Step 2 — Dynamically select the appropriate tool
         for tool_call in response.message.tool_calls or []:
             name = tool_call.function.name
 
             if name not in TOOLS:
                 raise ValueError("Unknown tool: {name}")
 
+            # Step 3 — Generate structured arguments
             arguments = dict(tool_call.function.arguments)
 
+            # Step 4 — Application validates the requested tool and arguments
             for field in (
                     "monthly_income",
                     "monthly_expenses",
@@ -86,6 +92,7 @@ class FinancialAgent:
 
             validated = AffordabilityInput.model_validate(arguments)
 
+            # Step 5 — Application executes the requested tool
             result = TOOLS[name](**validated.model_dump())
 
             messages.append({
@@ -94,6 +101,7 @@ class FinancialAgent:
                 "content": json.dumps(result)
             })
 
+        # Step 6 — Application returns the results to the LLM
         response = ollama.chat(
             model=self.model,
             messages=messages,
