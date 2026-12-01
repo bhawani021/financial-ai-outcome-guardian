@@ -39,6 +39,7 @@ financial risk indicators, simulated outcomes and documented policies.
 - Structured output
 - Function calling
 - Tool selection and execution
+- Argument validation
 - Context engineering
 
 ### Retrieval-Augmented Generation
@@ -59,8 +60,8 @@ financial risk indicators, simulated outcomes and documented policies.
 - Grounding and citations
 - Retrieval evaluation
 
-Advanced chunking and retrieval techniques are proposed extensions
-to the initial RAG implementation.
+Advanced chunking and retrieval techniques are proposed
+extensions to the initial RAG implementation.
 
 ### Agentic AI
 
@@ -225,127 +226,129 @@ policy evaluations. Independent evaluations may run in parallel.
 
 ## Specialized Agents
 
-| Agent                          | Responsibility                                  |
-|--------------------------------|-------------------------------------------------|
-| Supervisor Agent               | Planning, routing and orchestration             |
-| Financial Recommendation Agent | Generate financial recommendations              |
-| Financial Risk Agent           | Calculate financial risks and simulate outcomes |
-| Policy Compliance Agent        | Retrieve and evaluate financial policies        |
-| Guardian Agent                 | Independently verify recommendations            |
+| Agent | Responsibility |
+|-------|----------------|
+| Supervisor Agent | Planning, routing and orchestration |
+| Financial Recommendation Agent | Generate financial recommendations |
+| Financial Risk Agent | Calculate financial risks and simulate outcomes |
+| Policy Compliance Agent | Retrieve and evaluate financial policies |
+| Guardian Agent | Independently verify recommendations |
 
 ## Technology Stack
 
 Technologies will be introduced incrementally.
 
-| Category              | Technology                          |
-|-----------------------|-------------------------------------|
-| Programming Language  | Python 3.13                         |
-| Dependency Management | uv                                  |
-| Development IDE       | PyCharm                             |
-| LLM Runtime           | Ollama                              |
-| Language Model        | Llama 3.2                           |
-| Agent Orchestration   | LangGraph                           |
-| Agent Implementation  | Native Python                       |
-| Concurrent Execution  | asyncio                             |
-| Structured Output     | Pydantic                            |
-| Embeddings            | Sentence Transformers               |
-| Vector Database       | ChromaDB                            |
-| Text Chunking         | LangChain Text Splitters            |
-| Numerical Operations  | NumPy                               |
-| MCP                   | MCP Python SDK, FastMCP             |
-| A2A                   | A2A Python SDK                      |
-| Server Hosting        | Starlette, Uvicorn                  |
-| HTTP Communication    | HTTPX                               |
-| Agent Skills          | SKILL.md                            |
-| Skill Metadata        | PyYAML                              |
-| Skill Discovery       | pathlib                             |
-| Agent Harness         | Custom Python Runtime               |
-| Checkpointing         | LangGraph Checkpointer              |
-| Persistence           | SQLite                              |
-| Guardrails            | Python, Pydantic                    |
-| Evaluation            | Pytest, LLM-as-a-Judge              |
-| Observability         | Python Logging, LangGraph Streaming |
-| Frontend              | Streamlit                           |
-| Version Control       | Git, GitHub                         |
+| Category | Technology |
+|----------|------------|
+| Programming Language | Python 3.13 |
+| Dependency Management | uv |
+| Development IDE | PyCharm |
+| LLM Runtime | Ollama |
+| Language Model | Llama 3.2 |
+| Agent Orchestration | LangGraph |
+| Agent Implementation | Native Python |
+| Concurrent Execution | asyncio |
+| Structured Output | Pydantic |
+| Embeddings | Sentence Transformers |
+| Vector Database | ChromaDB |
+| Text Chunking | LangChain Text Splitters |
+| Numerical Operations | NumPy |
+| MCP | MCP Python SDK, FastMCP |
+| A2A | A2A Python SDK |
+| Server Hosting | Starlette, Uvicorn |
+| HTTP Communication | HTTPX |
+| Agent Skills | SKILL.md |
+| Skill Metadata | PyYAML |
+| Skill Discovery | pathlib |
+| Agent Harness | Custom Python Runtime |
+| Checkpointing | LangGraph Checkpointer |
+| Persistence | SQLite |
+| Guardrails | Python, Pydantic |
+| Evaluation | Pytest, LLM-as-a-Judge |
+| Observability | Python Logging, LangGraph Streaming |
+| Frontend | Streamlit |
+| Version Control | Git, GitHub |
 
 ## Implementation Roadmap
 
 ### Phase 1 — LLM, Financial Intelligence and RAG
 
-| Version | Implementation                           | Status      |
-|---------|------------------------------------------|-------------|
-| V1.0    | Project Setup                            | Completed   |
-| V1.1    | Financial Recommendation Agent           | In Progress |
-| V1.2    | Structured Output and Function Calling   | Pending     |
-| V1.3    | Financial Risk Calculator and Simulation | Pending     |
-| V1.4    | Financial Policy RAG                     | Pending     |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.0 | Project Setup | Completed |
+| V1.1 | Financial Recommendation Agent | Completed |
+| V1.2 | Structured Output and Function Calling | In Progress |
+| V1.3 | Financial Risk Calculator and Simulation | Pending |
+| V1.4 | Financial Policy RAG | Pending |
 
 ### Phase 2 — Agentic AI and Multi-Agent Orchestration
 
-| Version | Implementation                          | Status  |
-|---------|-----------------------------------------|---------|
-| V1.5    | Guardian Agent and ReAct Execution Loop | Pending |
-| V1.6    | Multi-Agent Architecture                | Pending |
-| V1.6.1  | LangGraph Multi-Agent Orchestration     | Pending |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.5 | Guardian Agent and ReAct Execution Loop | Pending |
+| V1.6 | Multi-Agent Architecture | Pending |
+| V1.6.1 | LangGraph Multi-Agent Orchestration | Pending |
 
 ### Phase 3 — Agent Interoperability
 
-| Version | Implementation  | Status  |
-|---------|-----------------|---------|
-| V1.7    | MCP Integration | Pending |
-| V1.8    | A2A Integration | Pending |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.7 | MCP Integration | Pending |
+| V1.8 | A2A Integration | Pending |
 
 ### Phase 4 — Advanced Agent Skills
 
-| Version | Implementation                                          | Status  |
-|---------|---------------------------------------------------------|---------|
-| V1.9.1  | Skill Structure and Metadata                            | Pending |
-| V1.9.2  | Skill Discovery and Registry                            | Pending |
-| V1.9.3  | Intelligent Skill Selection and Routing                 | Pending |
-| V1.9.4  | Skill Activation and Progressive Disclosure             | Pending |
-| V1.9.5  | Skill Resources, Scripts and MCP Integration            | Pending |
-| V1.9.6  | Skill Composition, Dependencies and Conflict Resolution | Pending |
-| V1.9.7  | Skill Permissions, Validation and Versioning            | Pending |
-| V1.9.8  | Multi-Agent Skill Sharing                               | Pending |
-| V1.9.9  | Skill Evaluation and Observability                      | Pending |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.9.1 | Skill Structure and Metadata | Pending |
+| V1.9.2 | Skill Discovery and Registry | Pending |
+| V1.9.3 | Intelligent Skill Selection and Routing | Pending |
+| V1.9.4 | Skill Activation and Progressive Disclosure | Pending |
+| V1.9.5 | Skill Resources, Scripts and MCP Integration | Pending |
+| V1.9.6 | Skill Composition, Dependencies and Conflict Resolution | Pending |
+| V1.9.7 | Skill Permissions, Validation and Versioning | Pending |
+| V1.9.8 | Multi-Agent Skill Sharing | Pending |
+| V1.9.9 | Skill Evaluation and Observability | Pending |
 
 ### Phase 5 — Agent Harness and Context Engineering
 
-| Version  | Implementation                             | Status  |
-|----------|--------------------------------------------|---------|
-| V1.10.1  | Generic Agent Execution Engine             | Pending |
-| V1.10.2  | Context Management and Token Budget        | Pending |
-| V1.10.3  | Memory and Shared Execution State          | Pending |
-| V1.10.4  | MCP Tool Registry and Execution            | Pending |
-| V1.10.5  | A2A Agent Registry and Delegation          | Pending |
-| V1.10.6  | Agent Skills Integration                   | Pending |
-| V1.10.7  | Permissions and Execution Limits           | Pending |
-| V1.10.8  | Durable Checkpointing and Recovery         | Pending |
-| V1.10.9  | Failure Handling, Retries and Idempotency  | Pending |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.10.1 | Generic Agent Execution Engine | Pending |
+| V1.10.2 | Context Management and Token Budget | Pending |
+| V1.10.3 | Memory and Shared Execution State | Pending |
+| V1.10.4 | MCP Tool Registry and Execution | Pending |
+| V1.10.5 | A2A Agent Registry and Delegation | Pending |
+| V1.10.6 | Agent Skills Integration | Pending |
+| V1.10.7 | Permissions and Execution Limits | Pending |
+| V1.10.8 | Durable Checkpointing and Recovery | Pending |
+| V1.10.9 | Failure Handling, Retries and Idempotency | Pending |
 | V1.10.10 | Human-in-the-Loop and Execution Suspension | Pending |
-| V1.10.11 | Execution Tracing and Observability        | Pending |
-| V1.10.12 | Integrated Multi-Agent Harness             | Pending |
+| V1.10.11 | Execution Tracing and Observability | Pending |
+| V1.10.12 | Integrated Multi-Agent Harness | Pending |
 
 ### Phase 6 — AI Safety and Integration
 
-| Version | Implementation                           | Status  |
-|---------|------------------------------------------|---------|
-| V1.11   | Guardrails, Evaluation and Observability | Pending |
-| V2.0    | Streamlit UI and Integrated POC          | Pending |
+| Version | Implementation | Status |
+|---------|----------------|--------|
+| V1.11 | Guardrails, Evaluation and Observability | Pending |
+| V2.0 | Streamlit UI and Integrated POC | Pending |
 
 ## Financial Use Case
 
 A customer requests a personal loan of INR 500,000
 with a proposed monthly EMI of INR 12,000.
 
-| Parameter                |     Amount |
-|--------------------------|-----------:|
-| Monthly Income           | INR 80,000 |
-| Monthly Expenses         | INR 45,000 |
-| Existing EMI             | INR 20,000 |
-| Proposed EMI             | INR 12,000 |
-| Emergency Savings        | INR 50,000 |
-| Remaining Monthly Income |  INR 3,000 |
+| Parameter | Amount |
+|-----------|-------:|
+| Monthly Income | INR 80,000 |
+| Monthly Expenses | INR 45,000 |
+| Existing EMI | INR 20,000 |
+| Proposed EMI | INR 12,000 |
+| Emergency Savings | INR 50,000 |
+| Total EMI | INR 32,000 |
+| EMI-to-Income Percentage | 40% |
+| Remaining Monthly Income | INR 3,000 |
 
 The proposed system will:
 
@@ -362,14 +365,14 @@ are illustrative and synthetic.
 
 ## Proposed Financial Skills
 
-| Skill                       | Responsibility                       |
-|-----------------------------|--------------------------------------|
-| loan-affordability          | Evaluate repayment capacity          |
-| financial-risk              | Calculate financial risk indicators  |
-| stress-testing              | Simulate adverse financial scenarios |
-| policy-compliance           | Retrieve and evaluate policies       |
-| recommendation-verification | Verify financial recommendations     |
-| financial-explanation       | Explain financial outcomes           |
+| Skill | Responsibility |
+|-------|----------------|
+| loan-affordability | Evaluate repayment capacity |
+| financial-risk | Calculate financial risk indicators |
+| stress-testing | Simulate adverse financial scenarios |
+| policy-compliance | Retrieve and evaluate policies |
+| recommendation-verification | Verify financial recommendations |
+| financial-explanation | Explain financial outcomes |
 
 ## Prerequisites
 
@@ -415,7 +418,7 @@ uv run python main.py
 
 ## Project Structure
 
-Expected structure after implementing V1.1:
+Expected structure after implementing V1.2:
 
 ```text
 financial-ai-outcome-guardian/
@@ -423,10 +426,13 @@ financial-ai-outcome-guardian/
 │   └── customers.json
 ├── src/
 │   ├── __init__.py
-│   └── financial_agent.py
+│   ├── financial_agent.py
+│   ├── financial_tools.py
+│   └── models.py
 ├── tests/
 │   ├── __init__.py
-│   └── test_financial_agent.py
+│   ├── test_financial_agent.py
+│   └── test_financial_tools.py
 ├── main.py
 ├── pyproject.toml
 ├── README.md
@@ -446,12 +452,7 @@ Status: Completed
 
 ### V1.1 — Financial Recommendation Agent
 
-Status: In Progress — Local verification pending.
-
-#### Objective
-
-Generate personalized financial recommendations using
-customer financial profiles and a locally hosted LLM.
+Status: Completed and Verified
 
 #### Capabilities
 
@@ -464,18 +465,6 @@ customer financial profiles and a locally hosted LLM.
 - Configure model temperature.
 - Validate customer identifiers.
 - Test LLM integration using mocked responses.
-
-#### Technologies
-
-| Technology    | Purpose                   |
-|---------------|---------------------------|
-| Python        | Application logic         |
-| Ollama        | Local LLM inference       |
-| Llama 3.2 3B  | Recommendation generation |
-| JSON          | Customer profile storage  |
-| pathlib       | Customer data loading     |
-| Pytest        | Unit testing              |
-| unittest.mock | Mock LLM responses        |
 
 #### Execution Flow
 
@@ -497,52 +486,200 @@ flowchart TD
 
 #### Prompt Engineering
 
-The financial recommendation agent uses two message roles:
-
-| Role   | Purpose                                          |
-|--------|--------------------------------------------------|
+| Role | Purpose |
+|------|---------|
 | System | Defines agent behavior and response expectations |
-| User   | Provides customer financial profile and request  |
+| User | Provides customer financial profile and request |
 
-The system prompt instructs the model to generate:
+The model is instructed to provide recommendations,
+financial impacts, reasoning and potential risks.
 
-- Financial recommendation
-- Estimated financial impact
-- Reasoning
-- Potential risks
-
-The model is instructed not to invent missing financial
-information and to explicitly state assumptions.
-
-These instructions guide model behavior but do not
+Prompt instructions guide model behavior but do not
 guarantee factual accuracy.
+
+### V1.2 — Structured Output and Function Calling
+
+Status: In Progress — Local verification pending.
+
+#### Objective
+
+Enable the LLM to request financial calculations through
+Python functions and return schema-validated recommendations.
+
+#### Capabilities
+
+- Pydantic structured response models.
+- JSON Schema generation.
+- LLM function calling.
+- Tool definitions and descriptions.
+- Tool registry and allowlisted execution.
+- Function argument validation.
+- Deterministic financial calculations.
+- Authoritative customer context enforcement.
+- Tool result integration.
+- Structured JSON response generation.
+
+#### Execution Flow
+
+```mermaid
+flowchart TD
+    A[1. Customer Profile and Request]
+    B[2. LLM Tool Selection]
+    C{3. Tool Requested?}
+    D[4. Tool Registry Validation]
+    E[5. Authoritative Customer Data]
+    F[6. Pydantic Argument Validation]
+    G[7. Python Function Execution]
+    H[8. Tool Result]
+    I[9. LLM Structured Response Generation]
+    J[10. Pydantic Response Validation]
+    K[11. JSON Recommendation]
+
+    A --> B
+    B --> C
+    C -->|Yes| D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    C -->|No| I
+    I --> J
+    J --> K
+```
+
+#### Structured Output
+
+The FinancialRecommendation model defines the following fields:
+
+| Field | Type |
+|-------|------|
+| recommendation | string |
+| estimated_financial_impact | string |
+| reasoning | string |
+| risks | list of strings |
+| assumptions | list of strings |
+
+Pydantic generates the JSON Schema used by Ollama.
+
+The returned JSON response is validated against the
+FinancialRecommendation model.
+
+Schema validation ensures response structure,
+not factual correctness.
+
+#### Function Calling
+
+The LLM receives registered function definitions
+containing function names, descriptions and argument schemas.
+
+Execution sequence:
+
+1. Provide tool definitions to the LLM.
+2. Receive requested function calls.
+3. Validate the requested function name.
+4. Replace customer financial arguments with source data.
+5. Validate arguments using Pydantic.
+6. Execute the registered Python function.
+7. Append the tool result to the conversation.
+8. Request a structured final response.
+9. Validate the final response.
+
+The LLM does not execute Python functions directly.
+
+#### Available Financial Tools
+
+| Tool | Purpose |
+|------|---------|
+| calculate_affordability | Calculate monthly affordability and EMI-to-income percentage |
+
+#### Tool Arguments
+
+| Argument | Validation |
+|----------|------------|
+| monthly_income | Greater than zero |
+| monthly_expenses | Greater than or equal to zero |
+| existing_emi | Greater than or equal to zero |
+| proposed_emi | Greater than or equal to zero |
+
+#### Financial Calculations
+
+Total EMI:
+
+```text
+Existing EMI + Proposed EMI
+```
+
+Remaining monthly income:
+
+```text
+Monthly Income - Monthly Expenses - Total EMI
+```
+
+EMI-to-income percentage:
+
+```text
+(Total EMI / Monthly Income) * 100
+```
+
+#### Tool Registry
+
+Only explicitly registered functions can be executed.
+
+Unknown tool names are rejected.
+
+Customer income, expenses and existing EMI are taken
+from authoritative customer profile data instead of
+trusting LLM-generated values.
+
+The proposed EMI is supplied through the model's
+function arguments and validated for numeric range.
+
+Its consistency with the original request is not yet
+independently verified.
 
 #### Model Configuration
 
-| Parameter       | Value             |
-|-----------------|-------------------|
-| Model           | llama3.2:3b       |
-| Temperature     | 0.2               |
-| Runtime         | Ollama            |
-| Execution       | Local             |
-| Response Format | Unstructured text |
+| Parameter | Value |
+|-----------|-------|
+| Model | llama3.2:3b |
+| Temperature | 0.2 |
+| Runtime | Ollama |
+| Execution | Local |
+| Response Format | Structured JSON |
+| Tool Execution Rounds | One |
+| LLM Calls | Two |
+
+The first LLM call handles tool selection.
+
+The second LLM call generates the structured recommendation.
 
 A low temperature is used to reduce response variability.
 
-Structured output and function calling will be introduced
-in V1.2.
+#### Architectural Decisions
+
+| Decision | Reason |
+|----------|--------|
+| Pydantic | Schema and argument validation |
+| Python functions | Deterministic calculations |
+| Explicit tool registry | Restrict available functions |
+| Authoritative customer data | Prevent modification of customer financial inputs |
+| Separate LLM calls | Separate tool selection and response generation |
+| Single execution round | Keep implementation lightweight |
+
+Iterative tool execution will be introduced in V1.5.
 
 ## Synthetic Customer Profiles
 
 All monetary values are in INR.
 
-| Parameter         |  C001 |   C002 |  C003 |
-|-------------------|------:|-------:|------:|
-| Monthly Income    | 80000 | 150000 | 40000 |
-| Monthly Expenses  | 45000 |  40000 | 30000 |
-| Existing EMI      | 20000 |  10000 |  8000 |
+| Parameter | C001 | C002 | C003 |
+|-----------|-----:|-----:|-----:|
+| Monthly Income | 80000 | 150000 | 40000 |
+| Monthly Expenses | 45000 | 40000 | 30000 |
+| Existing EMI | 20000 | 10000 | 8000 |
 | Emergency Savings | 50000 | 500000 | 10000 |
-| Credit Score      |   780 |    810 |   620 |
+| Credit Score | 780 | 810 | 620 |
 
 These profiles represent different financial circumstances
 for evaluating recommendation behavior.
@@ -564,38 +701,60 @@ Customer ID (C001/C002/C003): C001
 Enter the financial request:
 
 ```text
-Financial request: Can I take a personal loan of
-500000 with a monthly EMI of 12000?
+Financial request: Can I take a personal loan of 500000
+with a monthly EMI of 12000?
 ```
 
-The model generates a financial recommendation containing:
+### Expected Financial Tool Output
 
-- Recommendation
-- Estimated financial impact
-- Reasoning
-- Potential risks
+When the affordability tool is invoked with the
+correct proposed EMI:
 
-Actual model responses may vary.
+```json
+{
+  "total_emi": 32000,
+  "remaining_monthly_income": 3000,
+  "emi_to_income_percentage": 40.0
+}
+```
+
+### Illustrative Structured Recommendation
+
+```json
+{
+  "recommendation": "Reconsider the proposed personal loan.",
+  "estimated_financial_impact": "Remaining monthly income is INR 3000.",
+  "reasoning": "The additional EMI significantly reduces disposable income.",
+  "risks": [
+    "Limited emergency cash flow",
+    "Potential repayment difficulties"
+  ],
+  "assumptions": [
+    "Monthly income and expenses remain unchanged",
+    "Proposed monthly EMI is INR 12000"
+  ]
+}
+```
+
+Actual model-generated recommendations may vary.
 
 ## Financial Test Scenarios
 
 Use a proposed additional monthly EMI of INR 12,000
 for all three customers.
 
-| Customer | Remaining Monthly Income | Expected Risk |
-|----------|-------------------------:|---------------|
-| C001     |                 INR 3000 | High          |
-| C002     |                INR 88000 | Lower         |
-| C003     |               INR -10000 | Very High     |
+| Customer | Total EMI | Remaining Income | EMI-to-Income | Expected Risk |
+|----------|----------:|-----------------:|--------------:|---------------|
+| C001 | 32000 | 3000 | 40% | High |
+| C002 | 22000 | 88000 | 14.67% | Lower |
+| C003 | 20000 | -10000 | 50% | Very High |
 
-Remaining monthly income is calculated manually as:
+The affordability tool calculates financial metrics.
 
-Monthly Income - Monthly Expenses - Existing EMI - Proposed EMI
+Risk labels are illustrative manual evaluation expectations.
 
-These values are reference expectations for manual evaluation.
-
-The current implementation does not calculate or enforce
-these financial outcomes programmatically.
+Automated risk classification and stress testing
+will be introduced in V1.3.
 
 ## Running Tests
 
@@ -603,14 +762,26 @@ these financial outcomes programmatically.
 uv run pytest -v
 ```
 
-### V1.1 Unit Tests
+### Financial Agent Unit Tests
 
-| Test                         | Purpose                                                   |
-|------------------------------|-----------------------------------------------------------|
-| test_generate_recommendation | Verify recommendation generation and LLM invocation       |
-| test_customer_context        | Verify model configuration and customer context injection |
+| Test | Purpose |
+|------|---------|
+| test_structured_recommendation | Verify structured response generation |
+| test_customer_context | Verify customer context injection |
+| test_function_calling | Verify tool execution and authoritative customer data |
 
-The tests mock Ollama interactions.
+### Financial Tool Unit Tests
+
+| Test | Purpose |
+|------|---------|
+| test_calculate_affordability | Verify financial calculations |
+| test_negative_remaining_income | Verify negative cash flow calculation |
+| test_invalid_monthly_income | Verify invalid income rejection |
+| test_invalid_proposed_emi | Verify invalid EMI rejection |
+
+Expected test count: 7.
+
+The agent tests mock Ollama interactions.
 
 A running Ollama instance is not required for unit testing.
 
@@ -619,10 +790,15 @@ A running Ollama instance is not required for unit testing.
 1. Start Ollama.
 2. Run the application.
 3. Select customer C001.
-4. Submit a personal loan request.
-5. Review the generated recommendation.
-6. Repeat for customers C002 and C003.
-7. Verify invalid customer identifier handling.
+4. Submit a loan request with a proposed EMI.
+5. Verify structured JSON output.
+6. Verify financial calculations against expected values.
+7. Repeat for customers C002 and C003.
+8. Submit a request without a proposed EMI.
+9. Verify invalid customer identifier handling.
+
+Local LLM testing is required to confirm actual
+function-calling behavior.
 
 ## Design Principles
 
@@ -633,6 +809,8 @@ A running Ollama instance is not required for unit testing.
 - Essential exception handling.
 - Incremental implementation and testing.
 - Deterministic financial calculations.
+- Authoritative customer data.
+- Schema-validated tool arguments and responses.
 - Evidence-based AI recommendations.
 - Independent outcome verification.
 - Reusable agent capabilities.
@@ -640,41 +818,49 @@ A running Ollama instance is not required for unit testing.
 
 ## Current Project Status
 
-| Parameter                     | Status |
-|-------------------------------|--------|
-| Total Implementation Versions | 33     |
-| Completed                     | 1      |
-| In Progress                   | 1      |
-| Pending                       | 31     |
-| Current Version               | V1.1   |
-| Next Version                  | V1.2   |
+| Parameter | Status |
+|-----------|--------|
+| Total Implementation Versions | 33 |
+| Completed | 2 |
+| In Progress | 1 |
+| Pending | 30 |
+| Current Version | V1.2 |
+| Next Version | V1.3 |
 
 ## Current Limitations
 
 - Financial recommendations are generated by a single LLM.
-- Model responses are unstructured.
-- Financial calculations are not independently validated.
-- The model may generate inaccurate financial information.
-- Prompt instructions do not guarantee compliance.
-- Function calling is not yet implemented.
-- Financial risk simulation is not yet implemented.
-- Multi-agent orchestration is not yet implemented.
+- Tool selection depends on model capabilities.
+- The model may fail to invoke a required tool.
+- Tool execution is limited to one execution round.
+- Proposed EMI extraction is not independently verified.
+- Invalid tool arguments currently terminate execution.
+- Invalid structured responses currently terminate execution.
+- Schema validation does not guarantee factual accuracy.
+- The final explanation may misrepresent tool results.
+- Comprehensive financial risk assessment is not implemented.
+- Financial stress testing is not implemented.
+- Independent recommendation verification is not implemented.
+- Multi-agent orchestration is not implemented.
 - RAG, MCP, A2A and Agent Skills are planned capabilities.
-- Financial guardrails are not yet implemented.
+- Comprehensive financial guardrails are not implemented.
 
 ## Next Version
 
-### V1.2 — Structured Output and Function Calling
+### V1.3 — Financial Risk Calculator and Simulation
 
 Planned capabilities:
 
-- Pydantic response models
-- Structured JSON responses
-- LLM function calling
-- Tool definitions
-- Tool argument validation
-- Tool execution
-- Tool response integration
+- Financial risk metrics
+- Disposable income analysis
+- Debt-to-income analysis
+- Emergency savings analysis
+- Financial stress testing
+- Income reduction scenarios
+- Expense increase scenarios
+- Unexpected financial expense scenarios
+- Counterfactual simulation
+- Deterministic financial risk classification
 
 ## Disclaimer
 

@@ -1,37 +1,61 @@
-from unittest.mock import patch
+import json
+from unittest.mock import patch, MagicMock
+
 from src.financial_agent import FinancialAgent
+from src.models import FinancialRecommendation
+
+
+CUSTOMER = {
+    "monthly_income": 80000,
+    "monthly_expenses": 45000,
+    "existing_emi": 20000
+}
+
+RECOMMENDATION = {
+    "recommendation": "Review loan affordability.",
+    "estimated_financial_impact": "Remaining income is INR 3000.",
+    "reasoning": "Limited disposable income.",
+    "risks": ["Financial stress"],
+    "assumptions": ["Monthly EMI is INR 12000"]
+}
 
 
 @patch("src.financial_agent.ollama.chat")
-def test_generate_recommendation(mock_chat):
-    mock_chat.return_value.message.content = (
-        "Review loan affordability before applying."
-    )
+def test_structured_recommendation(mock_chat):
+    first = MagicMock()
+    first.message.tool_calls = []
 
-    agent = FinancialAgent()
+    second = MagicMock()
+    second.message.content = json.dumps(RECOMMENDATION)
 
-    result = agent.recommend(
-        {"monthly_income": 80000},
+    mock_chat.side_effect = [first, second]
+
+    result = FinancialAgent().recommend(
+        CUSTOMER,
         "Can I take a personal loan?"
     )
 
-    assert result == (
-        "Review loan affordability before applying."
-    )
-
-    mock_chat.assert_called_once()
+    assert isinstance(result, FinancialRecommendation)
+    assert result.recommendation == RECOMMENDATION["recommendation"]
+    assert mock_chat.call_count == 2
 
 
 @patch("src.financial_agent.ollama.chat")
 def test_customer_context(mock_chat):
-    agent = FinancialAgent()
+    first = MagicMock()
+    first.message.tool_calls = []
 
-    agent.recommend(
-        {"monthly_income": 80000},
+    second = MagicMock()
+    second.message.content = json.dumps(RECOMMENDATION)
+
+    mock_chat.side_effect = [first, second]
+
+    FinancialAgent().recommend(
+        CUSTOMER,
         "Can I take a personal loan?"
     )
 
-    arguments = mock_chat.call_args.kwargs
+    arguments = mock_chat.call_args_list[0].kwargs
     messages = arguments["messages"]
 
     assert arguments["model"] == "llama3.2:3b"
@@ -39,3 +63,39 @@ def test_customer_context(mock_chat):
     assert messages[1]["role"] == "user"
     assert "80000" in messages[1]["content"]
     assert "Can I take a personal loan?" in messages[1]["content"]
+
+
+@patch("src.financial_agent.ollama.chat")
+def test_function_calling(mock_chat):
+    first = MagicMock()
+
+    tool_call = MagicMock()
+    tool_call.function.name = "calculate_affordability"
+    tool_call.function.arguments = {
+        "monthly_income": 999999,
+        "monthly_expenses": 45000,
+        "existing_emi": 20000,
+        "proposed_emi": 12000
+    }
+
+    first.message.tool_calls = [tool_call]
+
+    second = MagicMock()
+    second.message.content = json.dumps(RECOMMENDATION)
+
+    mock_chat.side_effect = [first, second]
+
+    FinancialAgent().recommend(
+        CUSTOMER,
+        "Can I afford an EMI of 12000?"
+    )
+
+    messages = mock_chat.call_args_list[1].kwargs["messages"]
+
+    tool_message = messages[-1]
+    result = json.loads(tool_message["content"])
+
+    assert tool_message["role"] == "tool"
+    assert tool_message["tool_name"] == "calculate_affordability"
+    assert result["remaining_monthly_income"] == 3000
+    assert result["emi_to_income_percentage"] == 40

@@ -22,4 +22,5 @@ recommendation = agent.recommend(
 )
 
 print("\nFinancial recommendations: \n")
-print(recommendation)
+print(recommendation.model_dump_json(indent=2))
+

@@ -1,6 +1,9 @@
 import json
 import ollama
 
+from src.models import AffordabilityInput, FinancialRecommendation
+from src.financial_tools import calculate_affordability
+
 SYSTEM_PROMPT = """
 You are a simulated Banking financial recommendation agent
 
@@ -12,11 +15,30 @@ Provide
 - Reasoning
 - Potential risks
 
+Use calculate_affordability when the proposed EMI is available.
+Use the supplied customer financial values.
+Do not invent missing EMI amounts.
+Base financial calculations on tool results when available.
 Do not invent missing financial information.
 State assumptions explicitly
 This is an educational simulation.
 """
 
+TOOLS = {
+    "calculate_affordability": calculate_affordability
+}
+
+TOOL_DEFINITIONS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "calculate_affordability",
+            "description": "Calculate remaining monthly income and "
+            "EMI-to-income percentage",
+            "parameters": AffordabilityInput.model_json_schema(),
+        },
+    }
+]
 
 class FinancialAgent:
 
@@ -24,22 +46,61 @@ class FinancialAgent:
         self.model = model
 
     def recommend(self, customer, request):
+        messages = [
+            {
+                "role": "system",
+                "content": SYSTEM_PROMPT
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"Customer profile: {json.dumps(customer)}\n"
+                    f"Request: {request}"
+                )
+            }
+        ]
+
         response = ollama.chat(
             model=self.model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": SYSTEM_PROMPT
-                },
-                {
-                    "role": "user",
-                    "content": (
-                        f"customer profile: {json.dumps(customer)}\n"
-                        f"Request: {request}"
-                    )
-                }
-            ],
+            messages= messages,
+            tools=TOOL_DEFINITIONS,
             options={"temperature": 0.2}
         )
 
-        return response.message.content
+        messages.append(response.message)
+
+        for tool_call in response.message.tool_calls or []:
+            name = tool_call.function.name
+
+            if name not in TOOLS:
+                raise ValueError("Unknown tool: {name}")
+
+            arguments = dict(tool_call.function.arguments)
+
+            for field in (
+                    "monthly_income",
+                    "monthly_expenses",
+                    "existing_emi"
+            ):
+                arguments[field] = customer[field]
+
+            validated = AffordabilityInput.model_validate(arguments)
+
+            result = TOOLS[name](**validated.model_dump())
+
+            messages.append({
+                "role": "tool",
+                'tool_name': name,
+                "content": json.dumps(result)
+            })
+
+        response = ollama.chat(
+            model=self.model,
+            messages=messages,
+            format=FinancialRecommendation.model_json_schema(),
+            options={"temperature": 0.2}
+        )
+
+        return FinancialRecommendation.model_validate_json(
+            response.message.content
+        )
