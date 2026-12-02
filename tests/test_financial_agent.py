@@ -4,11 +4,11 @@ from unittest.mock import patch, MagicMock
 from src.financial_agent import FinancialAgent
 from src.models import FinancialRecommendation
 
-
 CUSTOMER = {
     "monthly_income": 80000,
     "monthly_expenses": 45000,
-    "existing_emi": 20000
+    "existing_emi": 20000,
+    "emergency_savings": 50000
 }
 
 RECOMMENDATION = {
@@ -99,3 +99,53 @@ def test_function_calling(mock_chat):
     assert tool_message["tool_name"] == "calculate_affordability"
     assert result["remaining_monthly_income"] == 3000
     assert result["emi_to_income_percentage"] == 40
+
+
+@patch("src.financial_agent.ollama.chat")
+def test_financial_risk_function_calling(mock_chat):
+    first = MagicMock()
+
+    tool_call = MagicMock()
+    tool_call.function.name = "assess_financial_risk"
+    tool_call.function.arguments = {
+        "monthly_income": 999999,
+        "monthly_expenses": 45000,
+        "existing_emi": 20000,
+        "proposed_emi": 12000,
+        "emergency_savings": 999999
+    }
+
+    first.message.tool_calls = [tool_call]
+
+    second = MagicMock()
+    second.message.content = json.dumps({
+        **RECOMMENDATION,
+        "risk_assessment": {
+            "risk_level": "LOW"
+        }
+    })
+
+    mock_chat.side_effect = [first, second]
+
+    result = FinancialAgent().recommend(
+        CUSTOMER,
+        "Assess the risk of an EMI of 12000."
+    )
+
+    assert result.risk_assessment["risk_level"] == "HIGH"
+
+    assert (
+            result.risk_assessment["baseline"]
+            ["remaining_monthly_income"] == 3000
+    )
+
+    assert (
+            result.risk_assessment["emergency_coverage_months"]
+            == 0.65
+    )
+
+    messages = mock_chat.call_args_list[1].kwargs["messages"]
+
+    tool_result = json.loads(messages[-1]["content"])
+
+    assert result.risk_assessment == tool_result

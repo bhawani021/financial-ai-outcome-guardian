@@ -1,8 +1,15 @@
 import json
 import ollama
 
-from src.models import AffordabilityInput, FinancialRecommendation
-from src.financial_tools import calculate_affordability
+from src.models import (
+    AffordabilityInput,
+    FinancialRiskInput,
+    FinancialRecommendation
+)
+from src.financial_tools import (
+    calculate_affordability,
+    assess_financial_risk
+)
 
 SYSTEM_PROMPT = """
 You are a simulated Banking financial recommendation agent
@@ -15,7 +22,11 @@ Provide
 - Reasoning
 - Potential risks
 
-Use calculate_affordability when the proposed EMI is available.
+Use assess_financial_risk for recommendations
+When the proposed EMI is available
+Use calculate_affordability for basic affordability calculations.
+Explain financial stress scenarios and risk classification.
+Do not change deterministic financial results.
 Use the supplied customer financial values.
 Do not invent missing EMI amounts.
 Base financial calculations on tool results when available.
@@ -25,7 +36,13 @@ This is an educational simulation.
 """
 
 TOOLS = {
-    "calculate_affordability": calculate_affordability
+    "calculate_affordability": calculate_affordability,
+    "assess_financial_risk": assess_financial_risk
+}
+
+TOOL_MODELS = {
+    "calculate_affordability": AffordabilityInput,
+    "assess_financial_risk": FinancialRiskInput
 }
 
 # Step 1 — Enable an LLM to interact with external tools
@@ -36,11 +53,24 @@ TOOL_DEFINITIONS = [
         "function": {
             "name": "calculate_affordability",
             "description": "Calculate remaining monthly income and "
-            "EMI-to-income percentage",
+                           "EMI-to-income percentage",
             "parameters": AffordabilityInput.model_json_schema(),
         },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "assess_financial_risk",
+            "description": (
+                "Access loan affordability, emergency saving, "
+                "financial stress scenarios and risk classification."
+            ),
+            "parameters": FinancialRiskInput.model_json_schema()
+        }
     }
+
 ]
+
 
 class FinancialAgent:
 
@@ -65,12 +95,14 @@ class FinancialAgent:
         # Expose the tool definition to the LLM.
         response = ollama.chat(
             model=self.model,
-            messages= messages,
+            messages=messages,
             tools=TOOL_DEFINITIONS,
             options={"temperature": 0.2}
         )
 
         messages.append(response.message)
+
+        risk_assessment = None
 
         # Step 2 — Dynamically select the appropriate tool
         for tool_call in response.message.tool_calls or []:
@@ -90,10 +122,16 @@ class FinancialAgent:
             ):
                 arguments[field] = customer[field]
 
-            validated = AffordabilityInput.model_validate(arguments)
+            if name == "assess_financial_risk":
+                arguments["emergency_saving"] = customer["emergency_savings"]
+
+            validated = TOOL_MODELS[name].model_validate(arguments)
 
             # Step 5 — Application executes the requested tool
             result = TOOLS[name](**validated.model_dump())
+
+            if name == "assess_financial_risk":
+                risk_assessment = result
 
             messages.append({
                 "role": "tool",
@@ -109,6 +147,10 @@ class FinancialAgent:
             options={"temperature": 0.2}
         )
 
-        return FinancialRecommendation.model_validate_json(
+        recommendations = FinancialRecommendation.model_validate_json(
             response.message.content
         )
+
+        recommendations.risk_assessment = risk_assessment
+
+        return recommendations

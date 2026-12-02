@@ -6,9 +6,14 @@ class AffordabilityInput(BaseModel):
     existing_emi: float = Field(gt=0)
     proposed_emi: float = Field(ge=0)
 
+class FinancialRiskInput(AffordabilityInput):
+    emergency_saving: float = Field(ge=0)
+
 class FinancialRecommendation(BaseModel):
     recommendation: str
     estimated_financial_impact: str
     reasoning: str
     risks: list[str]
     assumptions: list[str]
+    risk_assessment: dict | None = None
+
