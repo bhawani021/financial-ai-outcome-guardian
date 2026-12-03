@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, Field
 
 class AffordabilityInput(BaseModel):
@@ -17,4 +18,26 @@ class FinancialRecommendation(BaseModel):
     assumptions: list[str]
     risk_assessment: dict | None = None
     policy_sources: list[str] = Field(default_factory=list)
+
+class GuardianAction(BaseModel):
+
+    action: Literal[
+        "assess_financial_risk",
+        "retrieve_policies",
+        "finish"
+    ]
+
+    reason: str
+    query: str = ""
+
+class GuardianDecision(BaseModel):
+    decision: Literal["APPROVE", "HUMAN_REVIEW", "BLOCK"]
+    reasoning: str
+    risk_assessment: dict | None = None
+    policy_sources: list[str] = Field(default_factory=list)
+    iterations: int
+    execution_trace: list[dict] = Field(default_factory=list)
+
+
+
 
