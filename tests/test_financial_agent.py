@@ -149,3 +149,36 @@ def test_financial_risk_function_calling(mock_chat):
     tool_result = json.loads(messages[-1]["content"])
 
     assert result.risk_assessment == tool_result
+
+@patch("src.financial_agent.ollama.chat")
+def test_policy_context_injection(mock_chat):
+    rag = MagicMock()
+
+    rag.retrieve.return_value = [{
+        "text": "POL-001: Minimum disposable income is 10000.",
+        "source": "loan.md",
+        "section": "POL-001"
+    }]
+
+    first = MagicMock()
+    first.message.tool_calls = []
+
+    second = MagicMock()
+    second.message.content = json.dumps(RECOMMENDATION)
+
+    mock_chat.side_effect = [first, second]
+
+    agent = FinancialAgent(policy_rag=rag)
+
+    result = agent.recommend(
+        CUSTOMER,
+        "Can I afford a loan?"
+    )
+
+    messages = mock_chat.call_args_list[0].kwargs["messages"]
+
+    assert "POL-001" in messages[1]["content"]
+
+    assert result.policy_sources == [
+        "loan.md — POL-001"
+    ]

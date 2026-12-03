@@ -16,4 +16,5 @@ class FinancialRecommendation(BaseModel):
     risks: list[str]
     assumptions: list[str]
     risk_assessment: dict | None = None
+    policy_sources: list[str] = Field(default_factory=list)
 
